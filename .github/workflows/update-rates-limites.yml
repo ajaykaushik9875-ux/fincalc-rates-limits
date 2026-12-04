@@ -1,0 +1,48 @@
+name: Update Financial Rates & Limits Data
+
+on:
+  schedule:
+    # Weekly Monday 03:00 UTC (08:30 IST) on standard free GitHub-hosted Ubuntu runners
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out public rates repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check official government & regulatory sources
+        run: npm run fetch
+
+      - name: Apply unambiguous updates and queue complex regulatory reviews
+        run: npm run diff-publish
+
+      - name: Validate dataset completeness, dates, bilingual fields, and HTTPS URLs
+        run: npm run validate
+
+      - name: Sign active dataset with ECDSA P-256 repository secret
+        env:
+          RATES_SIGNING_PRIVATE_KEY: ${{ secrets.RATES_SIGNING_PRIVATE_KEY }}
+        run: node scripts/sign-dataset.mjs --require-key
+
+      - name: Commit verified dataset, changelog, or review queue updates
+        run: |
+          git config user.name "rates-limits-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/rates-limits.v1.json data/rates-limits.sig.json data/review-queue.json data/changelog.json data/history/ CHANGELOG.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(rates): update verified rates & limits dataset"
+            git push
+          else
+            echo "No changes to commit."
+          fi
