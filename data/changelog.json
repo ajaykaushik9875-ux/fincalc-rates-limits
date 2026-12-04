@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "version": "1.0.0",
+      "previousVersion": null,
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "changes": [
+        {
+          "recordId": "*",
+          "type": "initial_baseline",
+          "from": "none",
+          "to": "v1.0.0 (79 bilingual records across 8 official categories)",
+          "source": "RBI, DEA/NSI, India Post, CBDT, NPCI, EPFO, PFRDA, SEBI, IRDAI, DFS"
+        }
+      ]
+    }
+  ]
+}

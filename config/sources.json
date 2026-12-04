@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "description": "Official public Indian regulatory sources monitored at zero cost via scheduled GitHub Actions.",
+  "sources": [
+    {
+      "id": "rbi-current-rates",
+      "agency": "Reserve Bank of India (RBI)",
+      "url": "https://www.rbi.org.in/",
+      "categoryIds": ["rbi_policy_rates"],
+      "recordIds": [
+        "rl-rbi-repo",
+        "rl-rbi-sdf",
+        "rl-rbi-msf",
+        "rl-rbi-bank-rate",
+        "rl-rbi-crr",
+        "rl-rbi-slr"
+      ],
+      "extractionMode": "simple_numeric",
+      "autoPublishEligible": true,
+      "extractors": [
+        {
+          "recordId": "rl-rbi-repo",
+          "label": "Policy Repo Rate",
+          "regex": "Policy\\s+Repo\\s+Rate\\s*[:\\-]?\\s*(\\d+(?:\\.\\d+)?)\\s*%",
+          "unitSuffix": "%"
+        },
+        {
+          "recordId": "rl-rbi-sdf",
+          "label": "Standing Deposit Facility (SDF)",
+          "regex": "Standing\\s+Deposit\\s+Facility\\s+Rate\\s*[:\\-]?\\s*(\\d+(?:\\.\\d+)?)\\s*%",
+          "unitSuffix": "%"
+        },
+        {
+          "recordId": "rl-rbi-msf",
+          "label": "Marginal Standing Facility (MSF)",
+          "regex": "Marginal\\s+Standing\\s+Facility\\s+Rate\\s*[:\\-]?\\s*(\\d+(?:\\.\\d+)?)\\s*%",
+          "unitSuffix": "%"
+        },
+        {
+          "recordId": "rl-rbi-bank-rate",
+          "label": "Bank Rate",
+          "regex": "Bank\\s+Rate\\s*[:\\-]?\\s*(\\d+(?:\\.\\d+)?)\\s*%",
+          "unitSuffix": "%"
+        },
+        {
+          "recordId": "rl-rbi-crr",
+          "label": "Cash Reserve Ratio (CRR)",
+          "regex": "\\bCRR\\b[^\\d]{0,25}(\\d+(?:\\.\\d+)?)\\s*%",
+          "unitSuffix": "%"
+        },
+        {
+          "recordId": "rl-rbi-slr",
+          "label": "Statutory Liquidity Ratio (SLR)",
+          "regex": "\\bSLR\\b[^\\d]{0,25}(\\d+(?:\\.\\d+)?)\\s*%",
+          "unitSuffix": "%"
+        }
+      ],
+      "notes": "Single numeric percentage values from RBI Current Rates panel. Multi-part MPC decisions or CRR phased schedules route to human review."
+    },
+    {
+      "id": "nsi-small-savings",
+      "agency": "National Savings Institute / DEA, Ministry of Finance",
+      "url": "https://www.nsiindia.gov.in/",
+      "categoryIds": ["govt_savings_rates"],
+      "recordIds": [
+        "rl-gs-ppf",
+        "rl-gs-ssy",
+        "rl-gs-scss",
+        "rl-gs-nsc",
+        "rl-gs-kvp",
+        "rl-gs-pomis",
+        "rl-gs-po-td",
+        "rl-gs-po-rd",
+        "rl-gs-po-sb"
+      ],
+      "extractionMode": "simple_numeric",
+      "autoPublishEligible": false,
+      "notes": "Quarterly DEA notifications affect maturity rules (e.g., KVP months) and tiered TD slabs; route detected changes to review-queue.json."
+    },
+    {
+      "id": "india-post-schemes",
+      "agency": "Department of Posts (India Post)",
+      "url": "https://www.indiapost.gov.in/",
+      "categoryIds": ["govt_savings_rates"],
+      "recordIds": [
+        "rl-gs-ppf",
+        "rl-gs-ssy",
+        "rl-gs-scss",
+        "rl-gs-nsc",
+        "rl-gs-kvp",
+        "rl-gs-pomis",
+        "rl-gs-po-td",
+        "rl-gs-po-rd",
+        "rl-gs-po-sb"
+      ],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "Cross-check source for Post Office Small Savings schemes."
+    },
+    {
+      "id": "cbdt-income-tax",
+      "agency": "Income Tax Department / CBDT",
+      "url": "https://www.incometaxindia.gov.in/",
+      "categoryIds": ["income_tax_tds"],
+      "recordIds": [
+        "rl-tax-new-slabs",
+        "rl-tax-std-deduction-87a",
+        "rl-tax-old-slabs-deductions",
+        "rl-tax-capital-gains",
+        "rl-tax-tds-interest-194a",
+        "rl-tax-tds-rent-prof-cont",
+        "rl-tax-tds-property-194ia",
+        "rl-tax-form-15g-15h",
+        "rl-tax-advance-itr-deadlines",
+        "rl-tax-sft-compliance"
+      ],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "Finance Act and CBDT circulars contain multi-slab rules and exceptions; always requires human review before publish."
+    },
+    {
+      "id": "npci-upi-limits",
+      "agency": "National Payments Corporation of India (NPCI)",
+      "url": "https://www.npci.org.in/what-we-do/upi/product-overview",
+      "categoryIds": ["banking_transaction_limits"],
+      "recordIds": [
+        "rl-bank-upi-standard",
+        "rl-bank-upi-lite",
+        "rl-bank-upi-autopay",
+        "rl-bank-upi-123pay-circle"
+      ],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "NPCI circulars distinguish merchant categories and wallet caps; always confirm via review queue."
+    },
+    {
+      "id": "dicgc-coverage",
+      "agency": "Deposit Insurance and Credit Guarantee Corporation (DICGC)",
+      "url": "https://www.dicgc.org.in/",
+      "categoryIds": ["banking_transaction_limits"],
+      "recordIds": ["rl-bank-dicgc"],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "Statutory deposit insurance cap monitor."
+    },
+    {
+      "id": "epfo-india",
+      "agency": "Employees' Provident Fund Organisation (EPFO)",
+      "url": "https://www.epfindia.gov.in/",
+      "categoryIds": ["pension_retirement"],
+      "recordIds": ["rl-pen-epf", "rl-pen-vpf", "rl-pen-eps95"],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "Annual EPF interest declaration after Ministry of Finance ratification."
+    },
+    {
+      "id": "pfrda-nps-apy",
+      "agency": "Pension Fund Regulatory and Development Authority (PFRDA)",
+      "url": "https://www.pfrda.org.in/",
+      "categoryIds": ["pension_retirement"],
+      "recordIds": ["rl-pen-nps", "rl-pen-nps-vatsalya", "rl-pen-apy"],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "NPS exit/withdrawal, Tier-I tax, NPS Vatsalya, and APY eligibility notifications."
+    },
+    {
+      "id": "jansuraksha-schemes",
+      "agency": "Department of Financial Services (Jan Suraksha)",
+      "url": "https://jansuraksha.gov.in/",
+      "categoryIds": ["govt_scheme_benefits"],
+      "recordIds": ["rl-sch-pmjjby", "rl-sch-pmsby"],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "PMJJBY and PMSBY annual premium & sum insured notifications."
+    },
+    {
+      "id": "sebi-investor-rules",
+      "agency": "Securities and Exchange Board of India (SEBI)",
+      "url": "https://www.sebi.gov.in/",
+      "categoryIds": ["investment_insurance"],
+      "recordIds": [
+        "rl-inv-equity-settlement-sif",
+        "rl-inv-sebi-scores-odr",
+        "rl-inv-reit-invit"
+      ],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "SEBI circulars on SIF, mutual fund TER, and SCORES 2.0 timelines."
+    },
+    {
+      "id": "irdai-policyholder-rules",
+      "agency": "Insurance Regulatory and Development Authority of India (IRDAI)",
+      "url": "https://irdai.gov.in/",
+      "categoryIds": ["investment_insurance"],
+      "recordIds": [
+        "rl-ins-free-look",
+        "rl-ins-cashless-tat",
+        "rl-ins-ombudsman"
+      ],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "IRDAI Master Circular on Protection of Policyholders' Interests and Ombudsman limits."
+    },
+    {
+      "id": "rbi-ombudsman-compensation",
+      "agency": "RBI Integrated Ombudsman & Consumer Education",
+      "url": "https://cms.rbi.org.in/",
+      "categoryIds": ["customer_rights_compensation"],
+      "recordIds": [
+        "rl-cr-failed-tx-tat",
+        "rl-cr-property-docs",
+        "rl-cr-credit-card-closure",
+        "rl-cr-cic-correction",
+        "rl-cr-unauth-liability",
+        "rl-cr-neft-rtgs-delay",
+        "rl-cr-bank-locker",
+        "rl-cr-rbios-ombudsman",
+        "rl-cr-udgam-inoperative"
+      ],
+      "extractionMode": "regulatory_text_review",
+      "autoPublishEligible": false,
+      "notes": "RBI Master Directions on compensation frameworks and Integrated Ombudsman Scheme 2026."
+    }
+  ]
+}

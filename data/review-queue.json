@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "instructions": "Complex, multi-condition, or ambiguous regulatory updates detected by fetch-sources.mjs wait here until a maintainer verifies them against the official circular, sets decision to 'approved', and populates approvedPatch before running diff-publish.",
+  "items": []
+}

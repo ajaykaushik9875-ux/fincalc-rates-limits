@@ -1,0 +1,27 @@
+{
+  "name": "fincalc-rates-limits-updater",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Zero-cost, public GitHub repository package for verifying, reviewing, signing, and publishing Financial Calculator Plus Rates & Limits reference data.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "keygen": "node scripts/keygen.mjs",
+    "fetch": "node scripts/fetch-sources.mjs",
+    "validate": "node scripts/validate-dataset.mjs",
+    "diff-publish": "node scripts/diff-and-publish.mjs",
+    "sign": "node scripts/sign-dataset.mjs",
+    "rollback": "node scripts/rollback.mjs",
+    "run-pipeline": "node scripts/fetch-sources.mjs && node scripts/diff-and-publish.mjs && node scripts/validate-dataset.mjs && node scripts/sign-dataset.mjs"
+  },
+  "keywords": [
+    "india-financial-rates",
+    "rbi-policy-rates",
+    "small-savings-rates",
+    "npci-upi-limits",
+    "zero-cost-updater"
+  ],
+  "license": "MIT"
+}
