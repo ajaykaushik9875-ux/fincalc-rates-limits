@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "algorithm": "ECDSA-P256-SHA256",
   "keyId": "fincalc-rates-p256-v1",
-  "signedAt": "2026-12-04T18:04:34.582Z",
+  "signedAt": "2026-12-07T12:21:13.984Z",
   "payload": {
     "schemaVersion": 1,
     "datasetVersion": "1.0.1",
@@ -4912,5 +4912,5 @@
       }
     ]
   },
-  "signatureBase64": "6Lpyv2u2Lq3BlPnYvYVM5BKsWGjZ54c2c7FGStJ8Nuqq1mXcTUzKzoD2WTP6zKpAqUo11yGMzAsl3X/7Nx6L4w=="
+  "signatureBase64": "uEtrFh4qBXXI6FsJJ3cUf7uwUEOaVOHv6SvxtD3gPxDW/dhFckqOisRE6uBlRlIuL1i34fPsxjjckofPeGi9Lg=="
 }
